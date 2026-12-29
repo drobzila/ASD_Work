@@ -1,0 +1,17 @@
+Algorithm: Factorial
+Variables: N, i: Integer; F: Unsigned Integer
+BEGIN
+    Read(N)
+    While (N < 0) Do
+        Write("N must be a natural number")
+        Read(N)
+    EndWhile
+
+    F <- 1
+    For (i <- 2 To N) Do
+        F <- F * i
+    EndFor
+    Write("Factorial = ", F)
+END
+
+Note: The result must fit the chosen integer type.
