@@ -1,0 +1,17 @@
+Algorithm: Power_X_To_N
+Variables: X, Result: Real; N, i: Integer
+BEGIN
+    Read(X, N)
+    While ((X = 0) OR (N < 0)) Do
+        Write("X must be non-zero and N must be non-negative")
+        Read(X, N)
+    EndWhile
+
+    Result <- 1
+    For (i <- 1 To N) Do
+        Result <- Result * X
+    EndFor
+    Write("X power N = ", Result)
+END
+
+The loop runs zero times when N = 0, so the result is 1.
