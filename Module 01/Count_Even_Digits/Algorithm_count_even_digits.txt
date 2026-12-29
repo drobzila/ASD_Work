@@ -1,5 +1,5 @@
 Algorithm: Count_Even_Digits
-Variables: N, Digit, Count: Integer
+Variables: N: Integer; Digit, Count: Integer
 BEGIN
     Read(N)
     N <- Absolute(N)
@@ -20,4 +20,4 @@ BEGIN
     Write("Number of even digits = ", Count)
 END
 
-Zero is counted as one even digit.
+The sign is ignored. Zero is counted as one even digit.
