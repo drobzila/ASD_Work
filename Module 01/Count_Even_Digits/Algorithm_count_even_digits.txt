@@ -1,0 +1,23 @@
+Algorithm: Count_Even_Digits
+Variables: N, Digit, Count: Integer
+BEGIN
+    Read(N)
+    N <- Absolute(N)
+    Count <- 0
+
+    If (N = 0) Then
+        Count <- 1
+    Else
+        While (N > 0) Do
+            Digit <- N MOD 10
+            If (Digit MOD 2 = 0) Then
+                Count <- Count + 1
+            EndIf
+            N <- N DIV 10
+        EndWhile
+    EndIf
+
+    Write("Number of even digits = ", Count)
+END
+
+Zero is counted as one even digit.
