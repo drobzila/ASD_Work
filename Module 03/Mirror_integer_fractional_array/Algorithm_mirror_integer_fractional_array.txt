@@ -9,7 +9,7 @@ Var:
     integer_part[MAX_LENGTH]: char
     fractional_part[MAX_LENGTH]: char
     mirrored_fraction[MAX_LENGTH]: char
-    i, j, dot_position, integer_length, fractional_length: Integer
+    n, i, j, dot_position, integer_length, fractional_length: Integer
     found: Boolean
 
 Begin
