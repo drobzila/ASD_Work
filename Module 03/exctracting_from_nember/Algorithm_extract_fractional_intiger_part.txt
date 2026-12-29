@@ -1,0 +1,23 @@
+Algorithm mirror_of_a_natural_number
+Var:
+i: Integer
+num[100]: char
+Begin
+|write("Enter your nember")
+|read(num)
+|
+|write("Your integer part is: ")
+|for (i=0;(num[i] ≠ '.' )and (num[i] ≠ '\0') and (num[i] ≠ ',') ;i++)
+||write(num[i])
+||
+|EndFor
+|
+|if (num[i] == '.' || num[i] ==',')
+||i++
+||write("\nyour fractional part is: ")
+||while ( num[i] ≠ '\0' )
+|||write(num[i]);
+|||i++
+||EndWhile
+|Endif
+End
