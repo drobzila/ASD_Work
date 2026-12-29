@@ -1,29 +1,35 @@
-Algorithm mirror_of_a_natural_number
+Algorithm Mirror_Of_A_Natural_Number
+
 Var:
-temp,i,j,n,num[n]: intigers
+    num[100]: Integer
+    n, i, j, temp: Integer
+
 Begin
-|repit
+|Repeat
+||write("Enter the number of digits (1..100): ")
 ||read(n)
-|Until(n>0)
+|Until (n >= 1 and n <= 100)
 |
-|write("Enter your nember, digit by digit\n")
-|
-|for (i=0;i<n;i++) do
-||write("Enter the value of the digit: ", i)
-||read(num[i])
+|for (i = 0; i < n; i++)
+||write("Enter digit ", i + 1, ": ")
+||Repeat
+|||read(num[i])
+||Until (num[i] >= 0 and num[i] <= 9)
 |EndFor
 |
-|i=0
-|j=n-1
+|i <- 0
+|j <- n - 1
 |
-|while(i<j)then
-||temp<--num[j]
-||num[j]<--num[i]
-||num[i]<--temp
+|while (i < j)
+||temp <- num[j]
+||num[j] <- num[i]
+||num[i] <- temp
+||i++
+||j--
 |EndWhile
 |
-|write("The invers nember is: ")
-|for(i=0;i<n;i++)do
+|write("The reversed number is: ")
+|for (i = 0; i < n; i++)
 ||write(num[i])
 |EndFor
 End
