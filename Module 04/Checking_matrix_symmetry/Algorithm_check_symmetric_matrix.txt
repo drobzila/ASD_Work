@@ -1,0 +1,75 @@
+Algorithm Check_Symmetric_Matrix_And_Display_Distinct_Values
+
+Const:
+    MAX = 20
+    EPS = 0.000000001
+
+Var:
+    A[MAX][MAX]: Real
+    N, i, j, k, l: Integer
+    symmetric, already_displayed: Boolean
+
+Begin
+|Repeat
+||write("Enter the order of the square matrix (1..20): ")
+||read(N)
+|Until (N >= 1 and N <= MAX)
+|
+|for (i = 0; i < N; i++)
+||for (j = 0; j < N; j++)
+|||write("A[", i + 1, "][", j + 1, "] = ")
+|||read(A[i][j])
+||EndFor
+|EndFor
+|
+|symmetric <- True
+|for (i = 0; i < N and symmetric == True; i++)
+||for (j = i + 1; j < N; j++)
+|||if (Absolute(A[i][j] - A[j][i]) > EPS)
+||||symmetric <- False
+||||Break
+|||EndIf
+||EndFor
+|EndFor
+|
+|if (symmetric == False)
+||write("The matrix is not symmetric.")
+|else
+||write("The matrix is symmetric.")
+||write("Distinct values and their positions:")
+||
+||for (i = 0; i < N; i++)
+|||for (j = 0; j < N; j++)
+||||already_displayed <- False
+||||
+||||for (k = 0; k <= i; k++)
+|||||for (l = 0; l < N; l++)
+||||||if (k == i and l >= j)
+|||||||Break
+||||||EndIf
+||||||if (Absolute(A[i][j] - A[k][l]) <= EPS)
+|||||||already_displayed <- True
+|||||||Break
+||||||EndIf
+|||||EndFor
+|||||if (already_displayed == True)
+||||||Break
+|||||EndIf
+||||EndFor
+||||
+||||if (already_displayed == False)
+|||||write("Value: ", A[i][j])
+|||||write("Positions: ")
+|||||for (k = 0; k < N; k++)
+||||||for (l = 0; l < N; l++)
+|||||||if (Absolute(A[i][j] - A[k][l]) <= EPS)
+||||||||write("(", k + 1, ", ", l + 1, ") ")
+|||||||EndIf
+||||||EndFor
+|||||EndFor
+|||||write(new line)
+||||EndIf
+|||EndFor
+||EndFor
+|EndIf
+End
