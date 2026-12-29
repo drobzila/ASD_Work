@@ -9,7 +9,7 @@ Focus: arithmetic manipulation, digit decomposition, logic, and precision.
 | Exercise | Folder | Description |
 |---|---|---|
 | 01 | `Displaying_the_mirror` | Display the digits of a natural number in reverse order. |
-| 02 | `Extracting_integer_and_fractional_parts` | Extract the integer and fractional parts of a real number. |
+| 02 | `exctracting_from_nember` | Extract the integer and fractional parts of a real number. |
 | 03 | `Transforming_to_exponential_form` | Convert a real number to scientific notation. |
 | 04 | `Mirror_integer_fractional_array` | Display values whose integer part equals the reverse of their fractional digits. |
 
