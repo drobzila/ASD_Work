@@ -1,0 +1,62 @@
+Algorithm Mirror_Integer_Fractional_Array
+
+Const:
+    MAX_NUMBERS = 20
+    MAX_LENGTH = 100
+
+Var:
+    numbers[MAX_NUMBERS][MAX_LENGTH]: char
+    integer_part[MAX_LENGTH]: char
+    fractional_part[MAX_LENGTH]: char
+    mirrored_fraction[MAX_LENGTH]: char
+    i, j, dot_position, integer_length, fractional_length: Integer
+    found: Boolean
+
+Begin
+|Repeat
+||write("Enter the number of real numbers (1..20): ")
+||read(n)
+|Until (n >= 1 and n <= MAX_NUMBERS)
+|
+|found <- False
+|
+|for (i = 0; i < n; i++)
+||Repeat
+|||write("Enter a non-negative decimal number: ")
+|||read(numbers[i])
+||Until (numbers[i] is a valid decimal number with one decimal point)
+||
+||dot_position <- position of '.' in numbers[i]
+||
+||integer_length <- 0
+||for (j = 0; j < dot_position; j++)
+|||integer_part[j] <- numbers[i][j]
+|||integer_length++
+||EndFor
+||integer_part[integer_length] <- '\0'
+||
+||fractional_length <- 0
+||for (j = dot_position + 1; numbers[i][j] != '\0'; j++)
+|||fractional_part[fractional_length] <- numbers[i][j]
+|||fractional_length++
+||EndFor
+||fractional_part[fractional_length] <- '\0'
+||
+||for (j = 0; j < fractional_length; j++)
+|||mirrored_fraction[j] <- fractional_part[fractional_length - 1 - j]
+||EndFor
+||mirrored_fraction[fractional_length] <- '\0'
+||
+||Remove leading zeros from integer_part and mirrored_fraction,
+||keeping one zero if the whole string is zero.
+||
+||if (integer_part == mirrored_fraction)
+|||write(numbers[i])
+|||found <- True
+||EndIf
+|EndFor
+|
+|if (found == False)
+||write("No number satisfies the condition.")
+|EndIf
+End
