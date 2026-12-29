@@ -1,14 +1,19 @@
 #include <stdio.h>
 
 int main(void) {
+    long long input;
     unsigned long long n;
     int digit, count = 0;
 
-    printf("Enter a non-negative integer: ");
-    if (scanf("%llu", &n) != 1) {
+    printf("Enter an integer: ");
+    if (scanf("%lld", &input) != 1) {
         printf("Invalid input.\n");
         return 1;
     }
+
+    /* This also handles LLONG_MIN without signed absolute-value overflow. */
+    n = input < 0 ? 0ULL - (unsigned long long)input
+                  : (unsigned long long)input;
 
     if (n == 0) {
         count = 1;
